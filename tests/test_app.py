@@ -236,7 +236,7 @@ def test_pay_after_start(client,app):
     with app.app_context():
         assert get_db().execute('SELECT COUNT(*) FROM payments').fetchone()[0]==0
 
-# Повторный независимый аудит: регрессии и дополнительные границы.
+# Дополнительные граничные и регрессионные проверки.
 @pytest.mark.parametrize('value',[2**63,2**100,10**300])
 def test_audit_huge_performance_id(client,value):
     login(client)

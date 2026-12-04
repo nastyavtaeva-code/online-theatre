@@ -1,7 +1,7 @@
 {
   "run_utc": "2026-12-03T20:51:16.653231+00:00",
   "browser_version": "159.0.8154.6",
-  "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+  "platform": "Linux-x86_64",
   "source_sha256": {
     "app.py": "5997051d2bb1c44b5d4a50ec90336dc720891bb665542fa25e7b000b4cd03b65",
     "db.py": "c1d44f0c0938ce8d0689a082fdf364484d09740266dec3ed470526afcc83a857",

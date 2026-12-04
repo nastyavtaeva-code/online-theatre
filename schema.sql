@@ -14,18 +14,18 @@ CREATE TABLE performances (id INTEGER PRIMARY KEY, production_id INTEGER NOT NUL
  AND julianday(starts_at) IS NOT NULL
  AND CAST(substr(starts_at,1,4) AS INTEGER) BETWEEN 1 AND 9999
  AND strftime('%Y-%m-%dT%H:%M:%S',julianday(starts_at),'+3 hours') || '+03:00' = starts_at),
- price_minor INTEGER NOT NULL CHECK(price_minor>0), UNIQUE(hall_id,starts_at));
+ price_minor INTEGER NOT NULL CHECK(typeof(price_minor)='integer' AND price_minor>0), UNIQUE(hall_id,starts_at));
 CREATE TABLE orders (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
  performance_id INTEGER NOT NULL REFERENCES performances(id),
+ unit_price_minor INTEGER NOT NULL CHECK(typeof(unit_price_minor)='integer' AND unit_price_minor>0),
  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','paid','cancelled')));
 CREATE TABLE tickets (id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id),
  seat_id INTEGER NOT NULL REFERENCES seats(id),
- price_minor INTEGER NOT NULL CHECK(price_minor>0),
  status TEXT NOT NULL DEFAULT 'reserved' CHECK(status IN ('reserved','paid','cancelled')));
 CREATE INDEX orders_performance ON orders(performance_id);
 CREATE TABLE payments (id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL UNIQUE REFERENCES orders(id),
- amount_minor INTEGER NOT NULL CHECK(amount_minor>0), provider TEXT NOT NULL CHECK(provider='demo'),
+ amount_minor INTEGER NOT NULL CHECK(typeof(amount_minor)='integer' AND amount_minor>0), provider TEXT NOT NULL CHECK(provider='demo'),
  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE event_log (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id),
  event TEXT NOT NULL, order_id INTEGER NOT NULL REFERENCES orders(id), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);

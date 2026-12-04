@@ -14,14 +14,19 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px Arial,sans-serif;
+  font:
+    16px Arial,
+    sans-serif;
 }
 
-button,input,a {
+button,
+input,
+a {
   font: inherit;
 }
 
-button,a {
+button,
+a {
   touch-action: manipulation;
 }
 
@@ -30,17 +35,19 @@ button {
 }
 
 button:disabled {
-  opacity: .4;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-button:focus-visible,a:focus-visible,input:focus-visible {
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
   outline: 3px solid #bc692e;
   outline-offset: 4px;
 }
 
 [hidden] {
-  display: none!important;
+  display: none !important;
 }
 
 .demo {
@@ -173,7 +180,7 @@ h2 {
 }
 
 .stage:after {
-  content: '';
+  content: "";
   position: absolute;
   background: #b9c3a8;
   width: 175px;
@@ -219,7 +226,7 @@ h2 {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 25px;
 }
 
@@ -385,7 +392,7 @@ dialog .primary {
 
 .seats {
   display: grid;
-  grid-template-columns: repeat(8,1fr);
+  grid-template-columns: repeat(8, 1fr);
   gap: 10px;
 }
 
@@ -486,11 +493,12 @@ aside .primary {
   margin-top: 20px;
 }
 
-#orders-view,#admin-view {
+#orders-view,
+#admin-view {
   padding-top: 50px;
 }
 
-@media(max-width:700px) {
+@media (max-width: 700px) {
   header {
     padding: 20px;
     flex-wrap: wrap;
@@ -590,7 +598,20 @@ aside .primary {
 
 /* Минимальная читаемая типографика по методическим рекомендациям. */
 
-.demo,.brand span,.eyebrow,.stage-small,.search,.meta,.small,.muted,footer,.screen,.seat,.legend,#login-error,.outline {
+.demo,
+.brand span,
+.eyebrow,
+.stage-small,
+.search,
+.meta,
+.small,
+.muted,
+footer,
+.screen,
+.seat,
+.legend,
+#login-error,
+.outline {
   font-size: 14px;
 }
 
@@ -601,7 +622,7 @@ aside .primary {
 /* Номер ряда виден, а не только озвучивается скринридером. */
 
 #seats {
-  grid-template-columns: 52px repeat(8,minmax(0,1fr));
+  grid-template-columns: 52px repeat(8, minmax(0, 1fr));
 }
 
 .row-label {
@@ -615,10 +636,10 @@ aside .primary {
   overflow-wrap: anywhere;
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   #seats {
     gap: 3px;
-    grid-template-columns: 42px repeat(8,minmax(0,1fr));
+    grid-template-columns: 42px repeat(8, minmax(0, 1fr));
   }
 
   .seat {

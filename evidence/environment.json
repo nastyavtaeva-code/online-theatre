@@ -1,5 +1,6 @@
 {
-  "run_utc": "2026-12-03T09:25:35.600358+00:00",
+  "run_utc": "2026-12-03T20:49:14.875052+00:00",
+  "command": "python tests/benchmark.py",
   "user_local_date": "2026-12-03",
   "python": "3.13.18 (main, Nov 24 2026, 07:51:56) [GCC 14.2.0]",
   "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
@@ -15,15 +16,15 @@
   "results": {
     "/api/performances": {
       "n": 100,
-      "median_ms": 0.767,
-      "p95_ms": 1.05,
-      "max_ms": 1.246
+      "median_ms": 0.643,
+      "p95_ms": 0.705,
+      "max_ms": 1.0
     },
     "/api/performances/1/seats": {
       "n": 100,
-      "median_ms": 0.9,
-      "p95_ms": 1.081,
-      "max_ms": 1.535
+      "median_ms": 0.75,
+      "p95_ms": 0.828,
+      "max_ms": 0.997
     }
   }
 }

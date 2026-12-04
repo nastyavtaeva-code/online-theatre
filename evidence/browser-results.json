@@ -1,5 +1,22 @@
 {
-  "run_utc": "2026-12-03T09:25:35.173173+00:00",
+  "run_utc": "2026-12-03T20:51:16.653231+00:00",
+  "browser_version": "159.0.8154.6",
+  "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+  "source_sha256": {
+    "app.py": "5997051d2bb1c44b5d4a50ec90336dc720891bb665542fa25e7b000b4cd03b65",
+    "db.py": "c1d44f0c0938ce8d0689a082fdf364484d09740266dec3ed470526afcc83a857",
+    "schema.sql": "e2734c5cc79ba2a33e329a0f866618845d189914063ee087873d8987462b03cc",
+    "services.py": "e6dbeaba1e99a8f2504d431f6fddd715f568184d3bf8b539954110445584d0f9",
+    "static/app.js": "c9e0d02c083b78f2aa2219b3074fb96cd8915e7496a167e0da1561792e0534a9",
+    "static/style.css": "41543a46d2180843fb2b6d98aafae209ad2ab29e20121f00dbfd698dbdc0c575",
+    "templates/index.html": "acd513d1ac404fba251539ceefee6e9cebe4a2672a55209fd95b95730c6f3c7b",
+    "tests/benchmark.py": "b81da7d7e1347e313c4bd9c4a9a0732877dd4ad92254b4cedfb3ca07902f3374",
+    "tests/browser_check.py": "2c8d952027e601028653176ca4fd22b333f042f6c220c1e7a65c53b38986c244",
+    "tests/test_app.py": "f38a3a61d5c33949fb403cefa3bb7db40b16f4044788fe15b274a3a88151e857",
+    "time_utils.py": "06b848f570692419fb97b6fe9a6a411fae0cefc0ad09331e2d06fc0dd24525fd",
+    "tools/draw_diagrams.py": "e0edf6be2ce7a2c200d6153378635c047d04843e6f53153be1a086cb5cb59b41"
+  },
+  "command": "python tests/browser_check.py",
   "checks": [
     {
       "name": "Афиша: 3 карточки",
@@ -143,6 +160,26 @@
     },
     {
       "name": "Ошибка загрузки схемы обработана",
+      "passed": true
+    },
+    {
+      "name": "Устаревший ответ не меняет выбранный спектакль",
+      "passed": true
+    },
+    {
+      "name": "Цена и итог относятся к актуальному сеансу",
+      "passed": true
+    },
+    {
+      "name": "Бронирование отправляет актуальный performance_id",
+      "passed": true
+    },
+    {
+      "name": "Создан заказ выбранного спектакля",
+      "passed": true
+    },
+    {
+      "name": "Поздний ответ не возвращает пользователя на покинутый экран",
       "passed": true
     },
     {

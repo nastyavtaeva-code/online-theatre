@@ -1,119 +1,167 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Сцена · Онлайн-театр</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script defer src="/static/app.js"></script>
-</head>
-<body>
-  <div class="demo">УЧЕБНЫЙ ПРОЕКТ · ПЛАТЕЖИ И ПОЧТОВЫЕ РАССЫЛКИ НЕ ПОДКЛЮЧЕНЫ</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сцена · Онлайн-театр</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <div class="demo">
+      УЧЕБНЫЙ ПРОЕКТ · ПЛАТЕЖИ И ПОЧТОВЫЕ РАССЫЛКИ НЕ ПОДКЛЮЧЕНЫ
+    </div>
 
-  <header>
-    <a href="#catalog" data-view="catalog" class="brand">сцена<span>онлайн-театр</span></a>
-    <nav aria-label="Основная навигация">
-      <button data-view="catalog" class="nav active">Афиша</button>
-      <button data-view="orders" class="nav">Мои билеты</button>
-      <button data-view="admin" class="nav" id="admin-nav" hidden>Статистика</button>
-    </nav>
-    <button id="account" class="outline">Войти</button>
-  </header>
+    <header>
+      <a href="#catalog" data-view="catalog" class="brand"
+        >сцена<span>онлайн-театр</span></a
+      >
+      <nav aria-label="Основная навигация">
+        <button data-view="catalog" class="nav active">Афиша</button>
+        <button data-view="orders" class="nav">Мои билеты</button>
+        <button data-view="admin" class="nav" id="admin-nav" hidden>
+          Статистика
+        </button>
+      </nav>
+      <button id="account" class="outline">Войти</button>
+    </header>
 
-  <main>
-    <div id="message" role="status" aria-live="polite"></div>
+    <main>
+      <div id="message" role="status" aria-live="polite"></div>
 
-    <section id="catalog-view">
-      <div class="hero">
-        <div>
-          <p class="eyebrow">ТЕАТР БЛИЖЕ, ЧЕМ КАЖЕТСЯ</p>
-          <h1>Вечер, который<br>останется с вами.</h1>
-          <p>Выберите историю. Найдите своё место.<br>Всё остальное — магия театра.</p>
-          <a class="primary link" href="#repertoire">Выбрать спектакль ↗</a>
-        </div>
-        <div class="stage" aria-hidden="true">
-          <div class="orbit"></div>
-          <span class="stage-word">ТЕАТР<br>НАЧИНАЕТСЯ<br>С ВАС</span>
-          <span class="stage-small">КАМЕРНЫЙ ЗАЛ / ЖИВЫЕ ИСТОРИИ</span>
-        </div>
-      </div>
-
-      <div class="section-head" id="repertoire">
-        <div>
-          <p class="eyebrow">ПЛАНЫ НА БЛИЖАЙШИЙ ВЕЧЕР</p>
-          <h2>На сцене</h2>
-        </div>
-        <label class="search">Поиск по названию
-          <input id="search" placeholder="Например, Чайка" maxlength="100" type="search">
-        </label>
-      </div>
-
-      <div id="plays" class="cards"></div>
-      <p class="muted">Все названия, даты и цены используются как синтетические демонстрационные данные.</p>
-    </section>
-
-    <section id="seats-view" hidden>
-      <button class="back" data-view="catalog">← К афише</button>
-      <p class="eyebrow">ВЫБОР МЕСТ</p>
-      <h1 id="seat-title"></h1>
-      <p id="seat-detail" class="muted"></p>
-
-      <div class="booking">
-        <div class="seat-panel">
-          <div class="screen">СЦЕНА</div>
-          <div id="seats" class="seats"></div>
-          <p class="legend">□ Свободно &nbsp; ✓ Выбрано &nbsp; × Занято</p>
-        </div>
-        <aside>
-          <p class="eyebrow">ВАШ ВЕЧЕР</p>
-          <h2>Хорошие места.<br>Личный выбор.</h2>
-          <p id="selection">Выберите места на схеме.</p>
-          <div class="total">
-            <span>Итого</span>
-            <strong id="total">0 ₽</strong>
+      <section id="catalog-view">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">ТЕАТР БЛИЖЕ, ЧЕМ КАЖЕТСЯ</p>
+            <h1>Вечер, который<br />останется с вами.</h1>
+            <p>
+              Выберите историю. Найдите своё место.<br />Всё остальное — магия
+              театра.
+            </p>
+            <a class="primary link" href="#repertoire">Выбрать спектакль ↗</a>
           </div>
-          <p class="muted">Не более 8 мест в одном заказе. Бронь действует до ручной отмены; автоистечения в прототипе нет.</p>
-          <button id="book" class="primary" disabled>Забронировать</button>
-        </aside>
-      </div>
-    </section>
+          <div class="stage" aria-hidden="true">
+            <div class="orbit"></div>
+            <span class="stage-word">ТЕАТР<br />НАЧИНАЕТСЯ<br />С ВАС</span>
+            <span class="stage-small">КАМЕРНЫЙ ЗАЛ / ЖИВЫЕ ИСТОРИИ</span>
+          </div>
+        </div>
 
-    <section id="orders-view" hidden>
-      <p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p>
-      <h1>Ваши билеты</h1>
-      <p class="muted">Оплата — учебная имитация, деньги не списываются. Файл билета — TXT.</p>
-      <div id="orders"></div>
-    </section>
+        <div class="section-head" id="repertoire">
+          <div>
+            <p class="eyebrow">ПЛАНЫ НА БЛИЖАЙШИЙ ВЕЧЕР</p>
+            <h2>На сцене</h2>
+          </div>
+          <label class="search"
+            >Поиск по названию
+            <input
+              id="search"
+              placeholder="Например, Чайка"
+              maxlength="100"
+              type="search"
+            />
+          </label>
+        </div>
 
-    <section id="admin-view" hidden>
-      <p class="eyebrow">УЧЕБНЫЙ BACK-OFFICE</p>
-      <h1>Обзор работы системы</h1>
-      <div id="stats" class="cards"></div>
-      <p class="muted">Доступ только для роли администратора. Суммы не являются выручкой реального театра.</p>
-    </section>
-  </main>
+        <div id="plays" class="cards"></div>
+        <p class="muted">
+          Все названия, даты и цены используются как синтетические
+          демонстрационные данные.
+        </p>
+      </section>
 
-  <footer>
-    <strong>сцена</strong>
-    <p>Проектирование и разработка информационных систем · ПМ.01</p>
-    <p>Учебный проект · демоверсия</p>
-  </footer>
+      <section id="seats-view" hidden>
+        <button class="back" data-view="catalog">← К афише</button>
+        <p class="eyebrow">ВЫБОР МЕСТ</p>
+        <h1 id="seat-title"></h1>
+        <p id="seat-detail" class="muted"></p>
 
-  <dialog id="login-dialog">
-    <form id="login-form">
-      <button type="button" id="close-login" class="close" aria-label="Закрыть">×</button>
-      <p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</p>
-      <h2>Войти в театр</h2>
-      <label>Логин
-        <input name="login" required autocomplete="username" maxlength="64" value="viewer">
-      </label>
-      <label>Пароль
-        <input name="password" required autocomplete="current-password" type="password" maxlength="128" value="Demo2026!">
-      </label>
-      <p class="muted">Демо: viewer / admin · пароль Demo2026!</p>
-      <p id="login-error" role="alert"></p>
-      <button class="primary" type="submit">Войти</button>
-    </form>
-  </dialog>
-</body>
+        <div class="booking">
+          <div class="seat-panel">
+            <div class="screen">СЦЕНА</div>
+            <div id="seats" class="seats"></div>
+            <p class="legend">□ Свободно &nbsp; ✓ Выбрано &nbsp; × Занято</p>
+          </div>
+          <aside>
+            <p class="eyebrow">ВАШ ВЕЧЕР</p>
+            <h2>Хорошие места.<br />Личный выбор.</h2>
+            <p id="selection">Выберите места на схеме.</p>
+            <div class="total">
+              <span>Итого</span>
+              <strong id="total">0 ₽</strong>
+            </div>
+            <p class="muted">
+              Не более 8 мест в одном заказе. Бронь действует до ручной отмены;
+              автоистечения в прототипе нет.
+            </p>
+            <button id="book" class="primary" disabled>Забронировать</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="orders-view" hidden>
+        <p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p>
+        <h1>Ваши билеты</h1>
+        <p class="muted">
+          Оплата — учебная имитация, деньги не списываются. Файл билета — TXT.
+        </p>
+        <div id="orders"></div>
+      </section>
+
+      <section id="admin-view" hidden>
+        <p class="eyebrow">УЧЕБНЫЙ BACK-OFFICE</p>
+        <h1>Обзор работы системы</h1>
+        <div id="stats" class="cards"></div>
+        <p class="muted">
+          Доступ только для роли администратора. Суммы не являются выручкой
+          реального театра.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <strong>сцена</strong>
+      <p>Проектирование и разработка информационных систем · ПМ.01</p>
+      <p>Учебный проект · демоверсия</p>
+    </footer>
+
+    <dialog id="login-dialog">
+      <form id="login-form">
+        <button
+          type="button"
+          id="close-login"
+          class="close"
+          aria-label="Закрыть"
+        >
+          ×
+        </button>
+        <p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</p>
+        <h2>Войти в театр</h2>
+        <label
+          >Логин
+          <input
+            name="login"
+            required
+            autocomplete="username"
+            maxlength="64"
+            value="viewer"
+          />
+        </label>
+        <label
+          >Пароль
+          <input
+            name="password"
+            required
+            autocomplete="current-password"
+            type="password"
+            maxlength="128"
+            value="Demo2026!"
+          />
+        </label>
+        <p class="muted">Демо: viewer / admin · пароль Demo2026!</p>
+        <p id="login-error" role="alert"></p>
+        <button class="primary" type="submit">Войти</button>
+      </form>
+    </dialog>
+  </body>
 </html>

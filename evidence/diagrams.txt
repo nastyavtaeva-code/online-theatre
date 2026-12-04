@@ -1,0 +1,2 @@
+python tools/draw_diagrams.py: exit 0
+13 SVG + 13 PNG: SHA-256 unchanged after regeneration

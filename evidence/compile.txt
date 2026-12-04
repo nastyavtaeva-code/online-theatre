@@ -1,2 +1,2 @@
-compileall exit=0
-node --check exit=0
+python -m compileall: exit 0
+node --check static/app.js: exit 0

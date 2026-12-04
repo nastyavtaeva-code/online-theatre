@@ -1,33 +1,33 @@
-# Происхождение протоколов версии 6
+# Протоколы испытаний и проверок
 
-Дата проверки: 03.12.2026. Это испытания поздней редакции, а не периода практики 2025 года.
+Каталог содержит фактические результаты запуска автотестов, браузерного сценария и статических проверок проекта.
 
-## Проверенный набор
-`source-manifest.json` — SHA-256 исходников, конфигурации, документации и схем до загрузки на GitHub. Файлы evidence исключены из самого списка для предотвращения циклических хешей. В browser-results.json отдельно записаны SHA-256 Python/SQL/JS/CSS/HTML, версия Chromium, ОС и команда. Будущий SHA коммита не придумывается; после публикации он доступен в GitHub.
+## Состав файлов
 
-## Чистое окружение и автоматические тесты
-Создана новая среда `python -m venv work/revision-v6/clean-venv`, затем установлены requirements-dev.txt. Исходный вывод установки — clean-install.txt; pip check — pip-check.txt; версии всех установленных пакетов — clean-pip-freeze.txt.
+- `environment.json` — версии Python, Flask, SQLite, pytest и локальные замеры времени отклика маршрутов чтения (`tests/benchmark.py`).
+- `pytest.txt`, `pytest.xml` — вывод и JUnit XML-отчёт прогона `pytest` (145 тестов).
+- `coverage.txt`, `coverage.json` — отчёт о покрытии операторов и ветвлений модулей `app.py`, `db.py`, `services.py`, `time_utils.py` (99 %).
+- `browser.txt`, `browser-results.json` — результаты сквозного сценария Playwright / Chromium (42 проверки).
+- `downloaded-ticket.txt` — пример сгенерированного учебного TXT-билета.
+- `syntax.txt`, `style.txt`, `pip-check.txt`, `clean-pip-freeze.txt`, `diagrams.txt` — сводки проверки синтаксиса, форматирования, зависимостей и сборки диаграмм.
+- `source-manifest.json` — контрольные суммы SHA-256 исходных модулей, схемы БД, тестов и диаграмм.
+- `ui-*.png` — скриншоты основных экранов приложения (десктоп и мобильная ширина).
 
-Фактическая команда из корня проекта (путь к новому Python в среде проверки):
+## Команды воспроизведения
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m compileall -q app.py db.py services.py time_utils.py tests tools
+node --check static/app.js
+python -m coverage run --branch --source=app,db,services,time_utils -m pytest -q --junitxml=evidence/pytest.xml
+python -m coverage report -m
 ```
-../work/revision-v6/clean-venv/bin/python -m coverage run --branch --source=app,db,services,time_utils -m pytest -q --junitxml=evidence/pytest.xml
-../work/revision-v6/clean-venv/bin/python -m coverage report -m
-../work/revision-v6/clean-venv/bin/python -m coverage json -o evidence/coverage.json
-```
-pytest.txt и pytest.xml — результаты этого запуска. clean-environment.txt и clean-environment.xml — их точные копии под прежними именами для обновления существующих файлов GitHub. **Это один запуск, не два независимых набора тестов.** XML не редактировался: hostname и время сохранены такими, как их записал pytest.
 
-## Браузер
-Для новой БД выполнен init-db. Сервер запущен с явными HOST=0.0.0.0 PORT=5002 и THEATRE_DB=/home/user/work/revision-v6/browser.sqlite3. Сетевой bind здесь нужен для предпросмотра в среде проверки; на личном компьютере default — loopback.
-```
-THEATRE_TEST_URL=http://127.0.0.1:5002 ../work/revision-v6/clean-venv/bin/python tests/browser_check.py
-```
-Результат — browser.txt, browser-results.json и PNG интерфейса. Скрипт меняет данные: для воспроизведения требуется новая учебная БД. Успешный результат не означает полного аудита всех браузеров, доступности или промышленной готовности.
+Для браузерного сценария на чистой демонстрационной базе:
 
-## Микрозамер и прочие проверки
+```bash
+python -m flask --app app init-db
+python app.py
+# во втором терминале:
+THEATRE_TEST_URL=http://127.0.0.1:5000 python tests/browser_check.py
 ```
-THEATRE_DB=/home/user/work/revision-v6/browser.sqlite3 ../audit-current/venv/bin/python tests/benchmark.py
-```
-benchmark.csv — 200 измерений; environment.json — среда, методика, медианы, p95 и максимумы. Это последовательный Flask test_client без сети и без нагрузки.
-
-syntax.txt и compile.txt — одинаковые сводки успешных compileall и node --check; style.txt — Ruff и Prettier. diagrams.txt подтверждает повторную генерацию 13 SVG и 13 PNG с неизменными SHA-256.
-Покрытие относится только к app.py, db.py, services.py, time_utils.py, не ко всему JS/SQL. Строка запуска development-сервера не покрывается pytest; сам сервер запускался отдельно для браузерного сценария.
